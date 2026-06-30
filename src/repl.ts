@@ -1,33 +1,26 @@
-import * as readline from "node:readline";
-
+import { type State } from "./state.js";
 
 export function cleanInput(input: string): string[] {
     return input.toLowerCase().split(" ").filter(word => word.trim().length > 0);
 }
 
-export interface ReadlineOptions {
-    input: NodeJS.ReadableStream;
-    output: NodeJS.WritableStream;
-    prompt: string;
-}
-export function startREPL(): void {
-    const options: ReadlineOptions = {
-        input: process.stdin,
-        output: process.stdout,
-        prompt: "PokeVault > ",
-    };
+export function startREPL(state: State): void {
+    state.rl.prompt();
+    
+    state.rl.on("line", (input) => {
+        try{
+            const cleanedInput = cleanInput(input);
+            const command = state.commands[cleanedInput[0]];
 
-    const rl = readline.createInterface({
-        input: options.input,
-        output: options.output,
-        prompt: options.prompt,
-    });
-    
-    rl.prompt();
-    
-    rl.on("line", (input) => {
-        const list_input: string[] = cleanInput(input);
-        console.log(`Your command was: ${list_input[0] || "none"}`)
-        rl.prompt();
+            if (command) {
+                command.callback(state.commands);
+            } else {
+                console.log("Unknown command. Please try again.");
+            }
+        }
+        catch {
+            console.log("Unknown command. Please try again.");
+        }
+        state.rl.prompt();
     });
 }
