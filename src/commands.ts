@@ -1,6 +1,9 @@
 import type { CLICommand } from "./command.js";
 import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
+import { commandExplore } from "./command_explore.js";
+import { commandMap } from "./command_map.js";
+import { commandMapBack } from "./command_mapb.js";
 
 export function getCommands(): Record<string, CLICommand> {
   return {
@@ -14,6 +17,20 @@ export function getCommands(): Record<string, CLICommand> {
         description: "Display available commands",
         callback: commandHelp,  
     },
-    // can add more commands here
+    map: {
+      name: "map",
+      description: "Display the next 20 location areas",
+      callback: commandMap,
+    },
+    mapb: {
+      name: "mapb",
+      description: "Display the previous 20 location areas",
+      callback: commandMapBack,
+    },
+    explore: {
+      name: "explore",
+      description: "Explore a location area",
+      callback: commandExplore,
+    },
   };
 }
