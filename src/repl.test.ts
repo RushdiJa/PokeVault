@@ -10,6 +10,10 @@ describe.each([
     input: "   foo   bar   baz   ",
     expected: ["foo", "bar", "baz"],
   },
+  {
+    input: " Hello  WoRld  ",
+    expected: ["hello", "world"],
+  },
   // TODO: more test cases here
 ])("cleanInput($input)", ({ input, expected }) => {
   test(`Expected: ${expected}`, () => {
