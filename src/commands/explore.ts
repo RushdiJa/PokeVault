@@ -1,5 +1,11 @@
-import type { State } from "./state.js";
+import type { State } from "../cli/state.js";
 
+/**
+ * Look up a location area and list the pokemon found there.
+ *
+ * Usage: explore <location-name>
+ * Example: explore cerulean-city-area
+ */
 export async function commandExplore(
   state: State,
   locationName?: string,

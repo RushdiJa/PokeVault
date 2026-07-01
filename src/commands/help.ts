@@ -1,5 +1,6 @@
-import type { State } from "./state.js";
+import type { State } from "../cli/state.js";
 
+/** List every registered command and its description. */
 export async function commandHelp(state: State): Promise<void> {
   console.log("Welcome to the Pokedex!");
   console.log("Usage:");

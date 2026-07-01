@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { Cache } from "./pokecache.js";
+import { Cache } from "./cache.js";
 
 test.concurrent.each([
   {

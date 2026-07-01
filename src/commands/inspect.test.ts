@@ -1,6 +1,6 @@
 import { describe, expect, test, vi, beforeEach, afterEach } from "vitest";
-import { commandInspect } from "./command_inspect.js";
-import type { State } from "./state.js";
+import { commandInspect } from "./inspect.js";
+import type { State } from "../cli/state.js";
 
 describe("commandInspect", () => {
   const consoleSpy = vi.spyOn(console, "log").mockImplementation(() => undefined);

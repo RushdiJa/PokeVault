@@ -1,5 +1,6 @@
-import type { State } from "./state.js";
+import type { State } from "../cli/state.js";
 
+/** Go back one page in the location-area list. */
 export async function commandMapBack(state: State): Promise<void> {
   if (!state.prevLocationsURL) {
     console.log("you're on the first page");
